@@ -1,0 +1,4 @@
+assets/* binary
+*.html text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf

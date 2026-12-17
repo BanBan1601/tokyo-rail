@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tokyo Rail — Network simulator</title>
+<meta name="theme-color" content="#10151b">
+<meta name="description" content="Explore Tokyo's rail network in a 3D railway simulation. Walk through stations, ride as a passenger or drive a train.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2310151b'/%3E%3Cpath fill='%23bcfa56' d='M10 8H36L33 14H7ZM12 16H18L10 32H4ZM21 16H27L19 32H13Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{background:#10151b;color:#f6f9fb;font:15px system-ui,sans-serif;margin:0;display:grid;min-height:100svh;place-items:center}main{width:min(420px,83vw)}h1{display:flex;align-items:center;gap:.5em;font-size:30px;font-weight:740;letter-spacing:-1.2px;margin:0 0 32px}svg{width:42px;fill:#bcfa56}small{font-size:12px;margin-left:auto;letter-spacing:.7px;border:1px solid #43505e;border-radius:6px;padding:4px 8px;font-weight:600;color:#aab9cd}p{display:flex;justify-content:space-between;gap:12px;color:#bac5d2;font-size:14px;margin:14px 0}output{font-variant-numeric:tabular-nums;color:#bcfa56}.bar{height:5px;overflow:hidden;background:#333b45;border-radius:5px}.bar div{background:#bcfa56;width:0;height:100%;transition:width .18s}button{margin-top:16px;padding:10px 20px;color:#10151b;background:#bcfa56;font:inherit;font-weight:650;border:0;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 3H39L35 10H28L14 36H6L20 10H9ZM27 17H35L25 36H17ZM6 16H13L5 31H0Z"/></svg>Tokyo Rail<small>V13</small></h1>
+<div class="bar"><div id="fill"></div></div>
+<p><span role="status" id="status">Loading Tokyo…</span><output id="percent">0%</output></p>
+<button type="button" id="retry" hidden>Try again</button>
+<noscript>Enable JavaScript to start the simulator.</noscript>
+</main>
+<script type="module">
+const label=document.querySelector("#status"),bar=document.querySelector("#fill"),number=document.querySelector("#percent"),retry=document.querySelector("#retry");
+async function read(file){
+  for(let i=0;i<3;i++){
+    try{
+      const r=await fetch(file,{signal:AbortSignal.timeout(60000),cache:i?"reload":"default"});
+      if(!r.ok) throw Error(file+" HTTP "+r.status);
+      return new Uint8Array(await r.arrayBuffer());
+    }catch(err){
+      if(i===2)throw err;
+      await new Promise(resolve=>setTimeout(resolve,800*(i+1)));
+    }
+  }
+}
+try{
+  const [{assemble},data]=await Promise.all([import("./assemble.mjs"),read("./manifest.json")]);
+  const manifest=JSON.parse(new TextDecoder().decode(data));
+  const html=await assemble(manifest,read,(count,total)=>{
+    bar.style.width=number.textContent=Math.floor(100*count/total)+"%";
+    if(count===total) label.textContent="Verifying Tokyo Rail…";
+  });
+  label.textContent="Starting simulator…";
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+  document.open();
+  document.write(html);
+  document.close();
+}catch(err){
+  console.error(err);
+  label.textContent="Unable to load Tokyo Rail. Check your connection and retry.";
+  retry.hidden=false;
+  retry.onclick=()=>location.reload();
+}
+</script>
+</body>
+</html>
+

@@ -1,0 +1,175 @@
+{
+  "name": "Tokyo Rail V13",
+  "sha256": "8ea1c0bba355ac2dace407d6e0a791f7c12b4a800c87355a276c3b81ad980cf3",
+  "parts": [
+    {
+      "name": "geodata-zones.gz",
+      "bytes": 652109,
+      "sha256": "7c9ce09574b3d4c398d6b93bd2bc7a0654c39d07aee720b3da071d83de258e52",
+      "files": [
+        "assets/geodata-zones.gz"
+      ]
+    },
+    {
+      "name": "geodata-paths.gz",
+      "bytes": 856831,
+      "sha256": "0f524c2acc9da1db6102d6130b77e48ac7211997c2a3b3dc3990a39f617548f6",
+      "files": [
+        "assets/geodata-paths.gz.00",
+        "assets/geodata-paths.gz.01"
+      ]
+    },
+    {
+      "name": "geodata-links.gz",
+      "bytes": 1255988,
+      "sha256": "078d9b5b3babfdf60673b71bcaab90a6bc520bb77aa73b3627d58e4d7a2e2e33",
+      "files": [
+        "assets/geodata-links.gz.00",
+        "assets/geodata-links.gz.01"
+      ]
+    },
+    {
+      "name": "geodata-clear.gz",
+      "bytes": 100555,
+      "sha256": "937d5dcdcff631425b081912012cc770828cbc543c509cc8f8287d4a45654e4b",
+      "files": [
+        "assets/geodata-clear.gz"
+      ]
+    },
+    {
+      "name": "geodata-extra.gz",
+      "bytes": 8185,
+      "sha256": "43040e4f67730a148ffef853b3688d20a598ad23b0df9182f1f3ad3f98442f7b",
+      "files": [
+        "assets/geodata-extra.gz"
+      ]
+    },
+    {
+      "name": "geodata-roofs.gz",
+      "bytes": 120208,
+      "sha256": "4bb297ab1654b6ea3248a00a5215b4383e4612fe3f518c3621f34b54b20baca9",
+      "files": [
+        "assets/geodata-roofs.gz"
+      ]
+    },
+    {
+      "name": "geodata-corridors.gz",
+      "bytes": 451725,
+      "sha256": "8e4966d9dbc7adc66d80945eb8d4980bdf5c853ee2f0eac455e4ed0ec48bc945",
+      "files": [
+        "assets/geodata-corridors.gz"
+      ]
+    },
+    {
+      "name": "geodata-shelters.gz",
+      "bytes": 34025,
+      "sha256": "131f4a26f4bf5ea086aabc848d433c3922010c09f5f8bc8162d2a498396a5a79",
+      "files": [
+        "assets/geodata-shelters.gz"
+      ]
+    },
+    {
+      "name": "structures.gz",
+      "bytes": 35271264,
+      "sha256": "f752688f967fcf3cc18c6bf260b3c071b1fd5bfff886ab7db8ff8dd5a879a722",
+      "files": [
+        "assets/structures.gz.00",
+        "assets/structures.gz.01",
+        "assets/structures.gz.02",
+        "assets/structures.gz.03",
+        "assets/structures.gz.04",
+        "assets/structures.gz.05",
+        "assets/structures.gz.06",
+        "assets/structures.gz.07",
+        "assets/structures.gz.08",
+        "assets/structures.gz.09",
+        "assets/structures.gz.10",
+        "assets/structures.gz.11",
+        "assets/structures.gz.12",
+        "assets/structures.gz.13",
+        "assets/structures.gz.14",
+        "assets/structures.gz.15",
+        "assets/structures.gz.16",
+        "assets/structures.gz.17",
+        "assets/structures.gz.18",
+        "assets/structures.gz.19",
+        "assets/structures.gz.20",
+        "assets/structures.gz.21",
+        "assets/structures.gz.22",
+        "assets/structures.gz.23",
+        "assets/structures.gz.24",
+        "assets/structures.gz.25",
+        "assets/structures.gz.26",
+        "assets/structures.gz.27",
+        "assets/structures.gz.28",
+        "assets/structures.gz.29",
+        "assets/structures.gz.30",
+        "assets/structures.gz.31",
+        "assets/structures.gz.32",
+        "assets/structures.gz.33",
+        "assets/structures.gz.34",
+        "assets/structures.gz.35",
+        "assets/structures.gz.36",
+        "assets/structures.gz.37",
+        "assets/structures.gz.38",
+        "assets/structures.gz.39",
+        "assets/structures.gz.40",
+        "assets/structures.gz.41",
+        "assets/structures.gz.42",
+        "assets/structures.gz.43",
+        "assets/structures.gz.44",
+        "assets/structures.gz.45",
+        "assets/structures.gz.46",
+        "assets/structures.gz.47"
+      ]
+    },
+    {
+      "name": "topo.gz",
+      "bytes": 990661,
+      "sha256": "72a21e1c880526d27f4772104091df6b8d7f00965da1a363b4038a30aa1a7bf8",
+      "files": [
+        "assets/topo.gz.00",
+        "assets/topo.gz.01"
+      ]
+    },
+    {
+      "name": "sea.gz",
+      "bytes": 7021,
+      "sha256": "b20f4448bc74f4a130ad9c5ca98667ac5ce77ee06119003f74a228fecf95c890",
+      "files": [
+        "assets/sea.gz"
+      ]
+    },
+    {
+      "name": "streets.gz",
+      "bytes": 5136060,
+      "sha256": "1ef882b29c5523e69a391416b98814328221105da7f31c6cf336ad8ec8ede560",
+      "files": [
+        "assets/streets.gz.00",
+        "assets/streets.gz.01",
+        "assets/streets.gz.02",
+        "assets/streets.gz.03",
+        "assets/streets.gz.04",
+        "assets/streets.gz.05",
+        "assets/streets.gz.06"
+      ]
+    },
+    {
+      "name": "adjacentRails.gz",
+      "bytes": 158321,
+      "sha256": "aed745bf7d914ff1d1d9e293bab8d02c35dcf63391e85f2b94be913658e7f299",
+      "files": [
+        "assets/adjacentRails.gz"
+      ]
+    },
+    {
+      "name": "template.html.gz",
+      "bytes": 1002103,
+      "sha256": "4321186fb0ee0029b083d4e36791c142294ba0c793918af38669004a6d60ef58",
+      "files": [
+        "assets/template.html.gz.00",
+        "assets/template.html.gz.01"
+      ]
+    }
+  ]
+}
