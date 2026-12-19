@@ -1,4 +1,4 @@
-# Tokyo Rail V13
+# Tokyo Rail V14
 
 [Play Tokyo Rail](https://banban1601.github.io/tokyo-rail/)
 
@@ -6,7 +6,7 @@ Follow trains on a map of Tokyo, explore stations on foot, ride as a passenger o
 
 ## Getting started
 
-Open the game in a current browser with WebGL 2 and hardware acceleration. The first visit downloads about 46 MB. To explore Akihabara, select **Explore stations** and choose **JY03** on the Yamanote Line.
+Open the game in a current browser with WebGL 2 and hardware acceleration. The first visit downloads about 113 MB. To explore Akihabara, select **Explore stations** and choose **JY03** on the Yamanote Line.
 
 | Control | Action |
 | --- | --- |
@@ -16,6 +16,8 @@ Open the game in a current browser with WebGL 2 and hardware acceleration. The f
 | F | Open the station directory |
 
 After tapping the reader, walk through the open lane.
+
+In **Driver**, press **F** for the desk. On the Tōzai Line, close the doors with **X** and hold **D** while driving. Use **1–4** for power, **N** to coast and **S** to brake. Releasing **D** while moving trips the emergency brake. Reset with **Z** at a standstill. On the Chiyoda Line, hold **1–4** for power and release to coast.
 
 ## Standalone HTML
 
@@ -29,6 +31,6 @@ This creates `Tokyo-Rail.html` without overwriting an existing file. Open it in 
 
 ## Web edition
 
-The launcher reads the 13 data layers and the game template from `assets/`. It verifies the SHA-256 values in `manifest.json` and reconstructs the original HTML in the browser. Both editions use the same game code and data.
+The launcher reads the geography, elevation, building and texture layers and the game template from `assets/`. It verifies the SHA-256 values in `manifest.json` and reconstructs the original HTML in the browser. Both editions use the same game code and data.
 
-V13 SHA-256 is `8ea1c0bba355ac2dace407d6e0a791f7c12b4a800c87355a276c3b81ad980cf3`.
+V14 SHA-256 is `1a1b3eb58cbb1c94f1b47a7976826af1ceadf41df2082bc75c4f7bae30a2334f`.

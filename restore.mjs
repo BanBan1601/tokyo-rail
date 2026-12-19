@@ -1,4 +1,4 @@
-// Run with Node.js 22+ to restore the original, self-contained Tokyo Rail V13.
+// Run with Node.js 22+ to restore the original, self-contained Tokyo Rail V14.
 import {readFile,writeFile} from "node:fs/promises";
 import {assemble} from "./assemble.mjs";
 const read=path=>readFile(new URL(path,import.meta.url));

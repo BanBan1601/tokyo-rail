@@ -13,7 +13,7 @@
 </head>
 <body>
 <main>
-<h1><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 3H39L35 10H28L14 36H6L20 10H9ZM27 17H35L25 36H17ZM6 16H13L5 31H0Z"/></svg>Tokyo Rail<small>V13</small></h1>
+<h1><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 3H39L35 10H28L14 36H6L20 10H9ZM27 17H35L25 36H17ZM6 16H13L5 31H0Z"/></svg>Tokyo Rail<small>V14</small></h1>
 <div class="bar"><div id="fill"></div></div>
 <p><span role="status" id="status">Loading Tokyo…</span><output id="percent">0%</output></p>
 <button type="button" id="retry" hidden>Try again</button>
@@ -24,7 +24,7 @@ const label=document.querySelector("#status"),bar=document.querySelector("#fill"
 async function read(file){
   for(let i=0;i<3;i++){
     try{
-      const r=await fetch(file,{signal:AbortSignal.timeout(60000),cache:i?"reload":"default"});
+      const r=await fetch(file+"?v=14",{signal:AbortSignal.timeout(60000),cache:i?"reload":"default"});
       if(!r.ok) throw Error(file+" HTTP "+r.status);
       return new Uint8Array(await r.arrayBuffer());
     }catch(err){
@@ -34,7 +34,7 @@ async function read(file){
   }
 }
 try{
-  const [{assemble},data]=await Promise.all([import("./assemble.mjs"),read("./manifest.json")]);
+  const [{assemble},data]=await Promise.all([import("./assemble.mjs?v=14"),read("./manifest.json")]);
   const manifest=JSON.parse(new TextDecoder().decode(data));
   const html=await assemble(manifest,read,(count,total)=>{
     bar.style.width=number.textContent=Math.floor(100*count/total)+"%";

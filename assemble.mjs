@@ -1,4 +1,4 @@
-// Restore the exact standalone V13 HTML from its lossless asset bundle.
+// Restore the exact standalone V14 HTML from its lossless asset bundle.
 export function base85(bytes) {
   if (bytes.length % 4) throw Error("Invalid survey size");
   const codes = Array.from({length:85}, (_,i) => i+33+(i>=27?1:0)+(i>=28?1:0));
@@ -46,11 +46,11 @@ export async function assemble(manifest,read,progress=()=>{}) {
     if(name==="template.html.gz"){
       const stream=new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"));
       source=await new Response(stream).text();
-    }else tags.set(name.slice(0,-3),name==="structures.gz"?base85(b):base64(b));
+    }else tags.set(name.slice(0,name.lastIndexOf(".")),name==="structures.gz"?base85(b):base64(b));
   }
-  const html=source.replace(/\{\{([\w-]+)\}\}/g,(match,id)=>tags.get(id)??match);
+  const html=source.replace(/\{\{([\w.-]+)\}\}/g,(match,id)=>tags.get(id)??match);
   tags.clear();
-  if(await digest(new TextEncoder().encode(html))!==manifest.sha256) throw Error("V13 integrity check failed");
+  if(await digest(new TextEncoder().encode(html))!==manifest.sha256) throw Error("V14 integrity check failed");
   return html;
 }
 
