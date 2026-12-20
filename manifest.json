@@ -1,6 +1,6 @@
 {
-  "name": "Tokyo Rail V14",
-  "sha256": "1a1b3eb58cbb1c94f1b47a7976826af1ceadf41df2082bc75c4f7bae30a2334f",
+  "name": "Tokyo Rail V15",
+  "sha256": "0258cc0fdadec1a3b6101c6abc6ec8ee023bb5115f4617f5ade063c56210a22a",
   "parts": [
     {
       "name": "geodata-zones.gz",
@@ -160,6 +160,15 @@
       "sha256": "aed745bf7d914ff1d1d9e293bab8d02c35dcf63391e85f2b94be913658e7f299",
       "files": [
         "assets/adjacentRails.gz"
+      ]
+    },
+    {
+      "name": "geodata-chiba.gz",
+      "bytes": 1257604,
+      "sha256": "d813a11964f2172ca58ff923bff06ddec03b156602395d80d1f8645b789d4fc4",
+      "files": [
+        "assets/geodata-chiba.gz.00",
+        "assets/geodata-chiba.gz.01"
       ]
     },
     {
@@ -1164,8 +1173,8 @@
     },
     {
       "name": "template.html.gz",
-      "bytes": 4991375,
-      "sha256": "0a261986a3162c264c10e8ed4271622c69050b1439597e55306459592e5cdc04",
+      "bytes": 5219755,
+      "sha256": "3007cc4fe49764c95fcf75a38a316276e9ecbee00f15c34b6d40859ed49e6b8f",
       "files": [
         "assets/template.html.gz.00",
         "assets/template.html.gz.01",
